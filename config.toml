@@ -11,7 +11,7 @@ server_type = "unified"
 world_name = "world"
 
 # Minecarft Render version
-mc_version = "26.1.2"
+mc_version = "26.3"
 
 # BlueMap CLI version to download and use for rendering
-bluemap_version = "5.20"
+bluemap_version = "5.29"
