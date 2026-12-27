@@ -15,3 +15,8 @@ mc_version = "26.4.1"
 
 # BlueMap CLI version to download and use for rendering
 bluemap_version = "5.31"
+
+# Page title and description (search results and link previews)
+[web]
+title = "嗚帕村"
+description = "Minecraft {minecraftVersion} 地圖｜嗚帕村"

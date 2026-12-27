@@ -3,14 +3,24 @@ name: BlueMap - Render WupaServer
 on:
   schedule:
     - cron: "0 16 * * 6" # UTC / UTC+8 每周日 00:00
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      force-render:
+        description: 強制重畫（平常不需要，會花很多時間）
+        type: boolean
+        default: false
+      force-maps:
+        description: 只重畫這些地圖，以逗號分隔（overworld,nether,end），留空為全部
+        type: string
+        default: ""
 
 jobs:
   build:
     uses: EfinaServer/bluemap-action/.github/workflows/build-map.yml@main
     with:
       netlify-site-id: f2ac50f8-0315-4deb-ba4d-2ad173cf8097
-      runs-on-cache-hit: blacksmith-8vcpu-ubuntu-2404 # 2 vCPU 的磁碟可能不足，確認用量後再調整
+      force-render: ${{ github.event_name == 'workflow_dispatch' && inputs.force-render == true }}
+      force-maps: ${{ github.event_name == 'workflow_dispatch' && inputs.force-maps || '' }}
     secrets:
       PTERODACTYL_PANEL_URL: ${{ secrets.PTERODACTYL_PANEL_URL }}
       PTERODACTYL_API_KEY: ${{ secrets.PTERODACTYL_API_KEY }}
