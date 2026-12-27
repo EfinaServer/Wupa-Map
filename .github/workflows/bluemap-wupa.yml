@@ -10,6 +10,7 @@ jobs:
     uses: EfinaServer/bluemap-action/.github/workflows/build-map.yml@main
     with:
       netlify-site-id: f2ac50f8-0315-4deb-ba4d-2ad173cf8097
+      runs-on-cache-hit: blacksmith-8vcpu-ubuntu-2404 # 2 vCPU 的磁碟可能不足，確認用量後再調整
     secrets:
       PTERODACTYL_PANEL_URL: ${{ secrets.PTERODACTYL_PANEL_URL }}
       PTERODACTYL_API_KEY: ${{ secrets.PTERODACTYL_API_KEY }}
